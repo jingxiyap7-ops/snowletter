@@ -5,11 +5,30 @@
 *{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%;overflow:hidden;background:#061228}main{position:relative;height:100svh}canvas{display:block;width:100%;height:100%}
 nav{position:absolute;right:max(3.3vw,env(safe-area-inset-right));top:max(3.8vh,env(safe-area-inset-top));display:flex;gap:.42rem}nav a{text-decoration:none}nav a,button{border:1px solid #97b1d75e;background:#0919329e;color:#e3e9f3;border-radius:22px;font:12px/1.15 Georgia,serif;padding:.44em .93em;cursor:pointer}nav a:hover,nav a:focus-visible,button:hover,button:focus-visible,button[aria-pressed=true]{background:#273850;color:#fff3d8;border-color:#e0cda8}
 .greeting{position:absolute;pointer-events:none;right:4.3%;bottom:4.6%;text-align:right;color:#fffaee;text-shadow:0 0 15px #95abd0,0 1px 5px #152038}.greeting h1{font:clamp(44px,5.8vw,115px)/.94 "Edwardian Script ITC","Kunstler Script","Snell Roundhand","Apple Chancery","URW Chancery L",cursive;margin:0;font-weight:400}.greeting p{font:10px/1.4 Georgia,serif;letter-spacing:.48em;margin:10px 0 0;color:#c3cfe1}
+.signature {
+    position: absolute;
+    right: 4.3%;
+    bottom: 1.5%;
+    color: #e8d5ac;
+    font: italic 16px Georgia, serif;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px #95abd0;
+    opacity: 0;
+    animation: signatureFade 2s ease 3s forwards;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes signatureFade {
+    to { opacity: 1; }
+}
 @media(max-aspect-ratio:4/5){.greeting{right:0;width:100%;text-align:center;bottom:5.2%}.greeting h1{font-size:clamp(51px,13vw,85px)}.greeting p{margin-top:7px}nav{top:18px;right:16px}}
 </style>
 <main><canvas id="scene" role="img" aria-label="A silver fir in blue twilight. Gold and blue baubles, spiralling ribbons of light, a gold star, and wrapped gifts in the snow."></canvas>
 <nav aria-label="Animation and download"><button id="replay">↻ Replay</button><button id="snow" aria-pressed="false" aria-label="Heavier snowfall">Snow +</button><a id="source" href="" download="snowletter.html" lang="zh-CN">下载源码</a></nav>
-<div class="greeting"><h1>Merry Christmas</h1><p>圣诞快乐 · 2026</p></div></main>
+<div class="greeting"><h1>Merry Christmas</h1><p>圣诞快乐 · 2026</p></div>
+<div class="signature">— yjx ♡</div>
+</main>
 <script>
 'use strict';
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false});
