@@ -45,7 +45,16 @@ function flare(c,x,y,r,col){c.save();c.translate(x,y);c.fillStyle=col;c.beginPat
 const crownY=104,foot=545;
 function project(x,y,z){return [x,y+z*.16]}
 const branches=[],baubles=[],glints=[],jets=[],snowflakes=[],bursts=[];
-const needles=['#edf7ff','#b9d6f2','#e0e5fb','#a7b9db','#fff8ed','#c9e0eb','#a0c1dc'];
+const needles=[
+    '#f8fcff',
+    '#d9edff',
+    '#b5d7f5',
+    '#e8f4ff',
+    '#a8c8e8',
+    '#dce8f5',
+    '#91b7dc',
+    '#ffffff'
+];
 for(let tier=0;tier<26;tier++){
  const u=(tier+.3)/26,half=8+171*u**.94,y=crownY+u*(foot-crownY-28),n=12+Math.floor(u*8);
  for(let j=0;j<n;j++){
@@ -64,8 +73,18 @@ for(let tier=0;tier<26;tier++){
 branches.sort((a,b)=>a.z-b.z);
 for(let j=0;j<71;j++){const u=Math.sqrt(between(.005,.97)),a=between(-.23,Math.PI+.23),rad=(9+164*u)*between(.75,1.01),z=Math.sin(a)*rad;
  baubles.push({x:Math.cos(a)*rad,y:crownY+u*(foot-crownY-30)+z*.16,r:between(2.4,5.4)*(.68+.68*u),
- tone:pick(['gold','gold','ice','ice','pearl','steel','violet']),z})}
-const metal={gold:['#fff9cb','#efcd83','#ad8046','#5f4f41'],ice:['#fff','#d6e9fb','#7799bd','#354966'],pearl:['#fff9ef','#f3e7d5','#a7a8ad','#5a6372'],steel:['#dedffb','#7498c2','#334c75','#182539'],violet:['#ffefff','#c6a6cf','#846b98','#383a58']};
+tone:pick([
+    'ice','ice','ice',
+    'pearl','pearl',
+    'steel','steel',
+    'sapphire','sapphire'
+]),z
+const metal={
+    ice:['#ffffff','#bde5ff','#75b8e9','#315b86'],
+    pearl:['#ffffff','#e8f4ff','#b6cde0','#718ca9'],
+    steel:['#f0f6ff','#a9c6e3','#6487ae','#304968'],
+    sapphire:['#e1f6ff','#83c9f4','#367dbb','#173d68']
+};
 function ball(c,b){const {x,y,r}=b,p=metal[b.tone];path(c,[[x,y-r*2],[x,y-r]],'#97a9bc',.55);c.fillStyle='#bdad88';c.fillRect(x-r*.25,y-r-1.3,r*.5,1.7);
  const g=c.createRadialGradient(x-r*.39,y-r*.43,.12,x+r*.12,y+r*.15,r*1.15);[0,.25,.73,.92,1].forEach((s,i)=>g.addColorStop(s,[p[0],p[1],p[2],p[3],p[2]][i]));
  c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.fillStyle='#ffffffdf';c.beginPath();c.ellipse(x-r*.31,y-r*.46,r*.22,r*.12,-.5,0,TAU);c.fill()}
@@ -138,6 +157,147 @@ function gift(c,[x,y,w,h,k,mat]){
  for(let i=2;i<w;i+=3){path(c,[[x+i,y-h+i/w*2],[x+i,y+i/w*2]],'#a9bbd01c',.5)}
  const a=x+w*.42,r=w*.15;polygon(c,[[a,y-h+.8],[a+r,y-h+1],[a+r,y+1],[a,y+.7]],palette[3]);polygon(c,[[a,y-h+.8],[a+k,y-h-v-1],[a+k+r,y-h-v-1],[a+r,y-h+1]],palette[3]);
  const knot=[a+k*.5+r*.5,y-h-v*.5];for(const dir of [-1,1]){c.beginPath();c.moveTo(...knot);c.bezierCurveTo(knot[0]+dir*9,knot[1]-9,knot[0]+dir*11,knot[1]-1,...knot);c.strokeStyle=palette[3];c.lineWidth=1.2;c.stroke()}
+}
+// ======================================
+// ICE BLUE CHRISTMAS DECORATIONS
+// ======================================
+
+// 1. Glowing fairy lights
+const fairyLights = [];
+
+for (let i = 0; i < 110; i++) {
+    const u = between(.08, .96);
+    const angle = between(0, TAU);
+    const radius = 12 + 165 * u;
+    
+    fairyLights.push({
+        x: Math.cos(angle) * radius,
+        y: crownY + u * 410,
+        color: pick([
+            '#ffffff',
+            '#a9e5ff',
+            '#70c8ff',
+            '#d9edff',
+            '#b8caff'
+        ]),
+        phase: between(0, TAU),
+        speed: between(1.2, 3.2),
+        size: between(1.3, 2.5)
+    });
+}
+
+// 2. Silver stars
+const treeStars = [];
+
+for (let i = 0; i < 24; i++) {
+    const u = between(.12, .91);
+    const angle = between(0, TAU);
+    const radius = 15 + 155 * u;
+
+    treeStars.push({
+        x: Math.cos(angle) * radius,
+        y: crownY + u * 410,
+        size: between(2, 5),
+        phase: between(0, TAU),
+        speed: between(1, 2.5)
+    });
+}
+
+// 3. Draw fairy lights and stars
+function drawIceDecorations(c, t) {
+    c.save();
+
+    // Fairy lights
+    for (const light of fairyLights) {
+        const glow = .35 + .65 *
+            ((Math.sin(t * light.speed + light.phase) + 1) / 2);
+
+        c.globalAlpha = glow;
+
+        wash(c, light.x, light.y,
+            light.size * 7,
+            [[0, light.color + 'bb'], [1, '#ffffff00']]
+        );
+
+        c.fillStyle = light.color;
+        c.beginPath();
+        c.arc(
+            light.x,
+            light.y,
+            light.size * (.7 + glow * .4),
+            0, TAU
+        );
+        c.fill();
+    }
+
+    // Twinkling stars
+    for (const s of treeStars) {
+        const glow = Math.max(
+            0,
+            Math.sin(t * s.speed + s.phase)
+        );
+
+        if (glow > .12) {
+            c.globalAlpha = glow;
+            flare(
+                c,
+                s.x,
+                s.y,
+                s.size * (1 + glow),
+                '#e9f8ff'
+            );
+        }
+    }
+
+    // 4. Silver bows
+    const bows = [
+        [-75, 185, 1],
+        [80, 245, .9],
+        [-115, 330, 1.1],
+        [115, 375, .9],
+        [-35, 440, .85]
+    ];
+
+    for (const [x, y, scale] of bows) {
+        c.save();
+        c.translate(x, y);
+        c.scale(scale, scale);
+
+        c.strokeStyle = '#d8ecff';
+        c.fillStyle = '#a9c9e8';
+        c.lineWidth = 2;
+
+        // Left loop
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.bezierCurveTo(-19, -17, -30, -8, -17, 3);
+        c.bezierCurveTo(-9, 9, -5, 5, 0, 0);
+        c.fill();
+        c.stroke();
+
+        // Right loop
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.bezierCurveTo(19, -17, 30, -8, 17, 3);
+        c.bezierCurveTo(9, 9, 5, 5, 0, 0);
+        c.fill();
+        c.stroke();
+
+        // Centre knot
+        c.fillStyle = '#f4fbff';
+        c.beginPath();
+        c.arc(0, 0, 4, 0, TAU);
+        c.fill();
+
+        // Hanging tails
+        path(c, [[-2, 3], [-9, 19]], '#d8ecff', 2);
+        path(c, [[2, 3], [9, 19]], '#d8ecff', 2);
+
+        c.restore();
+    }
+
+    c.globalAlpha = 1;
+    c.restore();
 }
 let W,H,S,X,Y,back,compact,many=false,start=performance.now(),raf,manual=false;const motion=matchMedia('(prefers-reduced-motion: reduce)');
 function setup(){
