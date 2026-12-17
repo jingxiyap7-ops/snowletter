@@ -45,16 +45,7 @@ function flare(c,x,y,r,col){c.save();c.translate(x,y);c.fillStyle=col;c.beginPat
 const crownY=104,foot=545;
 function project(x,y,z){return [x,y+z*.16]}
 const branches=[],baubles=[],glints=[],jets=[],snowflakes=[],bursts=[];
-const needles=[
-    '#f8fcff',
-    '#d9edff',
-    '#b5d7f5',
-    '#e8f4ff',
-    '#a8c8e8',
-    '#dce8f5',
-    '#91b7dc',
-    '#ffffff'
-];
+const needles=['#edf7ff','#b9d6f2','#e0e5fb','#a7b9db','#fff8ed','#c9e0eb','#a0c1dc'];
 for(let tier=0;tier<26;tier++){
  const u=(tier+.3)/26,half=8+171*u**.94,y=crownY+u*(foot-crownY-28),n=12+Math.floor(u*8);
  for(let j=0;j<n;j++){
@@ -73,12 +64,7 @@ for(let tier=0;tier<26;tier++){
 branches.sort((a,b)=>a.z-b.z);
 for(let j=0;j<71;j++){const u=Math.sqrt(between(.005,.97)),a=between(-.23,Math.PI+.23),rad=(9+164*u)*between(.75,1.01),z=Math.sin(a)*rad;
  baubles.push({x:Math.cos(a)*rad,y:crownY+u*(foot-crownY-30)+z*.16,r:between(2.4,5.4)*(.68+.68*u),
-tone:pick([
-    'ice','ice','ice',
-    'pearl','pearl',
-    'steel','steel',
-    'sapphire','sapphire'
-]),z
+tone:pick(['gold','gold','ice','ice','pearl','steel','violet']),z
 const metal={
     ice:['#ffffff','#bde5ff','#75b8e9','#315b86'],
     pearl:['#ffffff','#e8f4ff','#b6cde0','#718ca9'],
